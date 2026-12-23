@@ -15,11 +15,10 @@
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>leave-management-microservices</name>
-
     <modules>
         <module>config-server</module>
+        <module>discovery-server</module>
     </modules>
-
     <properties>
         <java.version>21</java.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
