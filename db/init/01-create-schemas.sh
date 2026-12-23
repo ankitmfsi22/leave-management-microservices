@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+
+mysql -uroot -p"$MYSQL_ROOT_PASSWORD" <<SQL
+CREATE DATABASE IF NOT EXISTS employee_db;
+CREATE DATABASE IF NOT EXISTS leave_db;
+
+CREATE USER IF NOT EXISTS 'employee_user'@'%' IDENTIFIED BY '${EMPLOYEE_DB_PASSWORD}';
+CREATE USER IF NOT EXISTS 'leave_user'@'%' IDENTIFIED BY '${LEAVE_DB_PASSWORD}';
+
+GRANT ALL PRIVILEGES ON employee_db.* TO 'employee_user'@'%';
+GRANT ALL PRIVILEGES ON leave_db.* TO 'leave_user'@'%';
+FLUSH PRIVILEGES;
+SQL
