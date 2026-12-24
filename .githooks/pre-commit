@@ -1,0 +1,8 @@
+#!/bin/sh
+echo "pre-commit: checking formatting and code style"
+if ! ./mvnw -q -B spotless:check checkstyle:check; then
+    echo ""
+    echo "pre-commit: commit blocked."
+    echo "Run './mvnw spotless:apply' to fix formatting, fix any Checkstyle violations, then commit again."
+    exit 1
+fi
