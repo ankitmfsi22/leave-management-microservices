@@ -1,7 +1,7 @@
 package com.mindfire.leavemanagement.employeeservice.dto.request;
 
-import com.mindfire.leavemanagement.employeeservice.entity.EmployeeStatus;
-import com.mindfire.leavemanagement.employeeservice.entity.Role;
+import com.mindfire.leavemanagement.employeeservice.enums.EmployeeStatus;
+import com.mindfire.leavemanagement.employeeservice.enums.Role;
 
 public record EmployeeSearchCriteria(
         Long departmentId, Long managerId, Role role, EmployeeStatus status, String search) {

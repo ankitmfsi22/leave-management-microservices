@@ -1,7 +1,7 @@
 package com.mindfire.leavemanagement.employeeservice.dto.response;
 
-import com.mindfire.leavemanagement.employeeservice.entity.EmployeeStatus;
-import com.mindfire.leavemanagement.employeeservice.entity.Role;
+import com.mindfire.leavemanagement.employeeservice.enums.EmployeeStatus;
+import com.mindfire.leavemanagement.employeeservice.enums.Role;
 import java.time.Instant;
 import java.time.LocalDate;
 

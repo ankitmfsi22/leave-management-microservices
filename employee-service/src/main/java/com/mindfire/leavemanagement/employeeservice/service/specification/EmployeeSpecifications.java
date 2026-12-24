@@ -2,8 +2,8 @@ package com.mindfire.leavemanagement.employeeservice.service.specification;
 
 import com.mindfire.leavemanagement.employeeservice.dto.request.EmployeeSearchCriteria;
 import com.mindfire.leavemanagement.employeeservice.entity.Employee;
-import com.mindfire.leavemanagement.employeeservice.entity.EmployeeStatus;
-import com.mindfire.leavemanagement.employeeservice.entity.Role;
+import com.mindfire.leavemanagement.employeeservice.enums.EmployeeStatus;
+import com.mindfire.leavemanagement.employeeservice.enums.Role;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

@@ -1,5 +1,7 @@
 package com.mindfire.leavemanagement.employeeservice.entity;
 
+import com.mindfire.leavemanagement.employeeservice.enums.EmployeeStatus;
+import com.mindfire.leavemanagement.employeeservice.enums.Role;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -18,13 +20,17 @@ import java.util.Objects;
 @Table(
         name = "employees",
         uniqueConstraints = {
-            @UniqueConstraint(name = "uk_employees_email", columnNames = "email"),
-            @UniqueConstraint(name = "uk_employees_employee_code", columnNames = "employee_code")
+            @UniqueConstraint(
+                    name = "uk_employees_tenant_email",
+                    columnNames = {"tenant_id", "email"}),
+            @UniqueConstraint(
+                    name = "uk_employees_tenant_code",
+                    columnNames = {"tenant_id", "employee_code"})
         },
         indexes = {
-            @Index(name = "idx_employees_department_id", columnList = "department_id"),
-            @Index(name = "idx_employees_manager_id", columnList = "manager_id"),
-            @Index(name = "idx_employees_role_status", columnList = "role, status")
+            @Index(name = "idx_employees_tenant_department", columnList = "tenant_id, department_id"),
+            @Index(name = "idx_employees_tenant_manager", columnList = "tenant_id, manager_id"),
+            @Index(name = "idx_employees_tenant_role_status", columnList = "tenant_id, role, status")
         })
 public class Employee extends BaseEntity {
 

@@ -1,6 +1,7 @@
 package com.mindfire.leavemanagement.employeeservice.dto.request;
 
-import com.mindfire.leavemanagement.employeeservice.entity.Role;
+import com.mindfire.leavemanagement.employeeservice.constant.ValidationPatterns;
+import com.mindfire.leavemanagement.employeeservice.enums.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

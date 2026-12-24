@@ -9,6 +9,7 @@ import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.Objects;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.TenantId;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.proxy.HibernateProxy;
 
@@ -18,6 +19,10 @@ public abstract class BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @TenantId
+    @Column(name = "tenant_id", nullable = false, updatable = false, length = 50)
+    private String tenantId;
 
     @Version
     @Column(nullable = false)
@@ -35,6 +40,10 @@ public abstract class BaseEntity {
         return id;
     }
 
+    public String getTenantId() {
+        return tenantId;
+    }
+
     public Long getVersion() {
         return version;
     }
@@ -47,9 +56,6 @@ public abstract class BaseEntity {
         return updatedAt;
     }
 
-    /**
-     * Compared by id. Uses the real class so Hibernate proxies are handled.
-     */
     @Override
     public final boolean equals(Object other) {
         if (this == other) {

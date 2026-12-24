@@ -1,4 +1,4 @@
-package com.mindfire.leavemanagement.employeeservice.dto.request;
+package com.mindfire.leavemanagement.employeeservice.constant;
 
 public final class ValidationPatterns {
 

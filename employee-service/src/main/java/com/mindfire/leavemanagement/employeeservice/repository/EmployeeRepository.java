@@ -19,8 +19,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>, JpaSp
 
     boolean existsByEmployeeCode(String employeeCode);
 
-    boolean existsByIdAndManagerId(Long id, Long managerId);
-
     boolean existsByDepartmentId(Long departmentId);
 
     @EntityGraph(attributePaths = {"department", "manager"})
