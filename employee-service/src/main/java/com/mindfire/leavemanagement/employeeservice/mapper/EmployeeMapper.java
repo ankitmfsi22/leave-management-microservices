@@ -5,10 +5,14 @@ import com.mindfire.leavemanagement.employeeservice.dto.request.UpdateEmployeeRe
 import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeResponse;
 import com.mindfire.leavemanagement.employeeservice.entity.Department;
 import com.mindfire.leavemanagement.employeeservice.entity.Employee;
+import java.util.Locale;
 import org.springframework.stereotype.Component;
 
 @Component
 public class EmployeeMapper {
+    public static String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
 
     public Employee toEntity(
             CreateEmployeeRequest request,
