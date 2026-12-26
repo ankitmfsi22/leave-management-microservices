@@ -1,6 +1,8 @@
 spring:
   application:
     name: employee-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   config:
     import: "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
   cloud:

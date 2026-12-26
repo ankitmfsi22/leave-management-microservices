@@ -1,0 +1,3 @@
+app:
+  seed:
+    default-password: ${SEED_DEFAULT_PASSWORD:Welcome@123}
