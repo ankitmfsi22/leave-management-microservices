@@ -36,7 +36,6 @@ services:
       - "8025:8025"
 
   config-server:
-    profiles: [apps]
     build:
       context: .
       args:
@@ -53,7 +52,6 @@ services:
       <<: *healthcheck-timing
 
   discovery-server:
-    profiles: [apps]
     build:
       context: .
       args:
@@ -68,7 +66,6 @@ services:
       <<: *healthcheck-timing
 
   employee-service:
-    profiles: [apps]
     build:
       context: .
       args:
@@ -93,7 +90,6 @@ services:
       <<: *healthcheck-timing
 
   leave-service:
-    profiles: [apps]
     build:
       context: .
       args:
@@ -122,7 +118,6 @@ services:
       <<: *healthcheck-timing
 
   api-gateway:
-    profiles: [apps]
     build:
       context: .
       args:
