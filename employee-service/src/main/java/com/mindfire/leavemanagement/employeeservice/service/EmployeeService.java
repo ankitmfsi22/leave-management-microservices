@@ -4,6 +4,7 @@ import com.mindfire.leavemanagement.employeeservice.dto.request.CreateEmployeeRe
 import com.mindfire.leavemanagement.employeeservice.dto.request.EmployeeSearchCriteria;
 import com.mindfire.leavemanagement.employeeservice.dto.request.UpdateEmployeeRequest;
 import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeResponse;
+import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeSummaryResponse;
 import com.mindfire.leavemanagement.employeeservice.dto.response.PageResponse;
 import com.mindfire.leavemanagement.employeeservice.security.AuthenticatedUser;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +17,11 @@ public interface EmployeeService {
     EmployeeResponse createEmployee(CreateEmployeeRequest request);
 
     EmployeeResponse getEmployee(Long id, AuthenticatedUser currentUser);
+
+    /**
+     * Small view of an employee for other services. No ownership check, the caller must be in the same tenant.
+     */
+    EmployeeSummaryResponse getEmployeeSummary(Long id);
 
     /**
      * Admin gets everyone, a manager only gets their own team.

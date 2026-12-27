@@ -4,6 +4,7 @@ import com.mindfire.leavemanagement.employeeservice.dto.request.CreateEmployeeRe
 import com.mindfire.leavemanagement.employeeservice.dto.request.EmployeeSearchCriteria;
 import com.mindfire.leavemanagement.employeeservice.dto.request.UpdateEmployeeRequest;
 import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeResponse;
+import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeSummaryResponse;
 import com.mindfire.leavemanagement.employeeservice.dto.response.PageResponse;
 import com.mindfire.leavemanagement.employeeservice.entity.Department;
 import com.mindfire.leavemanagement.employeeservice.entity.Employee;
@@ -81,6 +82,14 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee employee = findEmployee(id);
         employeeAccessPolicy.checkCanView(currentUser, employee);
         return employeeMapper.toResponse(employee);
+    }
+
+    @Override
+    public EmployeeSummaryResponse getEmployeeSummary(Long id) {
+        return employeeRepository
+                .findById(id)
+                .map(employeeMapper::toSummary)
+                .orElseThrow(() -> new ResourceNotFoundException(RESOURCE, id));
     }
 
     @Override

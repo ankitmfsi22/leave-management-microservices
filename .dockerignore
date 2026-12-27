@@ -1,0 +1,11 @@
+**/target
+.git
+.githooks
+.idea
+*.iml
+.DS_Store
+.env
+db
+docker-compose.yml
+Dockerfile
+README.md

@@ -3,6 +3,7 @@ package com.mindfire.leavemanagement.employeeservice.mapper;
 import com.mindfire.leavemanagement.employeeservice.dto.request.CreateEmployeeRequest;
 import com.mindfire.leavemanagement.employeeservice.dto.request.UpdateEmployeeRequest;
 import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeResponse;
+import com.mindfire.leavemanagement.employeeservice.dto.response.EmployeeSummaryResponse;
 import com.mindfire.leavemanagement.employeeservice.entity.Department;
 import com.mindfire.leavemanagement.employeeservice.entity.Employee;
 import java.util.Locale;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class EmployeeMapper {
+
     public static String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }
@@ -69,5 +71,17 @@ public class EmployeeMapper {
                 manager != null ? manager.getFullName() : null,
                 employee.getCreatedAt(),
                 employee.getUpdatedAt());
+    }
+
+    public EmployeeSummaryResponse toSummary(Employee employee) {
+        Employee manager = employee.getManager();
+        return new EmployeeSummaryResponse(
+                employee.getId(),
+                employee.getEmployeeCode(),
+                employee.getFullName(),
+                employee.getEmail(),
+                employee.getRole(),
+                manager != null ? manager.getId() : null,
+                employee.isActive());
     }
 }
