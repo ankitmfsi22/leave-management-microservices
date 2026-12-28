@@ -1,0 +1,40 @@
+CREATE TABLE departments (
+    id          BIGINT       NOT NULL AUTO_INCREMENT,
+    tenant_id   VARCHAR(50)  NOT NULL,
+    version     BIGINT       NOT NULL,
+    created_at  DATETIME(6)  NOT NULL,
+    updated_at  DATETIME(6)  NOT NULL,
+    name        VARCHAR(100) NOT NULL,
+    description VARCHAR(255),
+    PRIMARY KEY (id),
+    CONSTRAINT uk_departments_tenant_name UNIQUE (tenant_id, name)
+);
+
+CREATE TABLE employees (
+    id            BIGINT       NOT NULL AUTO_INCREMENT,
+    tenant_id     VARCHAR(50)  NOT NULL,
+    version       BIGINT       NOT NULL,
+    created_at    DATETIME(6)  NOT NULL,
+    updated_at    DATETIME(6)  NOT NULL,
+    employee_code VARCHAR(20)  NOT NULL,
+    first_name    VARCHAR(50)  NOT NULL,
+    last_name     VARCHAR(50)  NOT NULL,
+    email         VARCHAR(150) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    phone         VARCHAR(20),
+    role          VARCHAR(20)  NOT NULL,
+    status        VARCHAR(20)  NOT NULL,
+    joining_date  DATE         NOT NULL,
+    department_id BIGINT       NOT NULL,
+    manager_id    BIGINT,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_employees_tenant_email UNIQUE (tenant_id, email),
+    CONSTRAINT uk_employees_tenant_code UNIQUE (tenant_id, employee_code),
+    CONSTRAINT fk_employees_department FOREIGN KEY (department_id) REFERENCES departments (id),
+    CONSTRAINT fk_employees_manager FOREIGN KEY (manager_id) REFERENCES employees (id),
+    CONSTRAINT ck_employees_role CHECK (role IN ('EMPLOYEE', 'MANAGER', 'ADMIN')),
+    CONSTRAINT ck_employees_status CHECK (status IN ('ACTIVE', 'INACTIVE')),
+    INDEX idx_employees_tenant_department (tenant_id, department_id),
+    INDEX idx_employees_tenant_manager (tenant_id, manager_id),
+    INDEX idx_employees_tenant_role_status (tenant_id, role, status)
+);
